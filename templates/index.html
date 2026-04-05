@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h2> Expense Tracker</h2>
+
+    <!-- Add Expense Form -->
+    <form action="/add" method="POST">
+        <input type="text" name="name" placeholder="Expense name" required>
+        <input type="number" name="amount" placeholder="Amount" step="0.01" required>
+        <select name="category">
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Bills">Bills</option>
+            <option value="Other">Other</option>
+        </select>
+        <button type="submit" class="add-btn">Add</button>
+    </form>
+
+    <!-- Total -->
+    <h3>Total Spent: ₹{{ total }}</h3>
+
+    <!-- Expenses Table -->
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Action</th>
+        </tr>
+        {% for expense in expenses %}
+        <tr>
+            <td>{{ expense["name"] }}</td>
+            <td>₹{{ expense["amount"] }}</td>
+            <td>{{ expense["category"] }}</td>
+            <td>
+                <form action="/delete/{{ expense['id'] }}" method="POST">
+                    <button type="submit" class="del-btn">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
